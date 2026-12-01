@@ -73,6 +73,29 @@ gtag('config', 'AW-402124619');
         font: 28px/1 sans-serif;
         cursor: pointer;
       }
+      #project-image-viewer .project-image-step {
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      #project-image-viewer .project-image-prev {
+        left: 10px;
+        right: auto;
+      }
+      #project-image-viewer .project-image-step:disabled {
+        opacity: .4;
+        cursor: default;
+      }
+      #project-image-viewer .project-image-count {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 20px;
+        padding: 5px 12px;
+        background: #142733;
+        color: #fff;
+        font: 14px/1.4 sans-serif;
+      }
     </style>
 </head>
 <body>
@@ -128,7 +151,10 @@ gtag('config', 'AW-402124619');
       <div><span>Documentação do imóvel</span><h2>Prefeitura, Receita Federal e Cartório</h2></div>
     </article>
     <article class="project-card">
-      <img src="portfolio/trabalho12.png" alt="Projeto estrutural desenvolvido pela g Engenharia">
+      <img src="portfolio/projeto-tecnico-drenagem.webp" alt="Prancha técnica com duas vistas 3D do projeto de drenagem" width="1460" height="1078" loading="lazy" style="object-fit:contain;background:#fff;filter:none">
+      <template class="project-additional-images">
+        <img src="portfolio/trabalho12.png" alt="Projeto estrutural desenvolvido pela g Engenharia">
+      </template>
       <div><span>Projetos técnicos</span><h2>Detalhamento claro para reduzir dúvidas na execução</h2></div>
     </article>
     <article class="project-card">
@@ -152,29 +178,59 @@ gtag('config', 'AW-402124619');
 
   <dialog id="project-image-viewer" aria-label="Imagem ampliada do projeto">
     <img alt="">
-    <button type="button" aria-label="Fechar imagem ampliada" autofocus>×</button>
+    <button type="button" class="project-image-close" aria-label="Fechar imagem ampliada" autofocus>×</button>
+    <button type="button" class="project-image-step project-image-prev" aria-label="Imagem anterior">‹</button>
+    <button type="button" class="project-image-step project-image-next" aria-label="Próxima imagem">›</button>
+    <span class="project-image-count" aria-live="polite"></span>
   </dialog>
   <script>
     const projectViewer = document.querySelector('#project-image-viewer');
     const projectViewerImage = projectViewer.querySelector('img');
-    const projectViewerClose = projectViewer.querySelector('button');
+    const projectViewerClose = projectViewer.querySelector('.project-image-close');
+    const previousProjectImage = projectViewer.querySelector('.project-image-prev');
+    const nextProjectImage = projectViewer.querySelector('.project-image-next');
+    const projectImageCount = projectViewer.querySelector('.project-image-count');
+    let activeProjectImages = [];
+    let activeProjectIndex = 0;
+
+    function showProjectImage(index) {
+      activeProjectIndex = (index + activeProjectImages.length) % activeProjectImages.length;
+      const image = activeProjectImages[activeProjectIndex];
+      projectViewerImage.alt = image.alt;
+      projectViewerImage.src = image.currentSrc || image.getAttribute('src');
+      const hasMoreImages = activeProjectImages.length > 1;
+      previousProjectImage.disabled = !hasMoreImages;
+      nextProjectImage.disabled = !hasMoreImages;
+      projectImageCount.textContent = (activeProjectIndex + 1) + ' / ' + activeProjectImages.length;
+    }
 
     document.querySelectorAll('.project-gallery .project-card').forEach((card) => {
       const thumbnail = card.querySelector('img');
       if (!thumbnail) return;
+      const additionalImages = card.querySelector('.project-additional-images');
+      const images = [thumbnail, ...Array.from(additionalImages?.content.querySelectorAll('img') ?? [])];
 
       const openImage = document.createElement('button');
       openImage.type = 'button';
       openImage.className = 'project-open-image';
       openImage.setAttribute('aria-label', 'Ampliar imagem: ' + thumbnail.alt);
       openImage.addEventListener('click', () => {
-        projectViewerImage.alt = thumbnail.alt;
-        projectViewerImage.src = thumbnail.currentSrc || thumbnail.src;
+        activeProjectImages = images;
+        showProjectImage(0);
         projectViewer.showModal();
       });
       card.append(openImage);
     });
 
+    previousProjectImage.addEventListener('click', () => showProjectImage(activeProjectIndex - 1));
+    nextProjectImage.addEventListener('click', () => showProjectImage(activeProjectIndex + 1));
+    projectViewer.addEventListener('keydown', (event) => {
+      if (activeProjectImages.length < 2) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showProjectImage(activeProjectIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
     projectViewerClose.addEventListener('click', () => projectViewer.close());
     projectViewer.addEventListener('click', (event) => {
       if (event.target === projectViewer) projectViewer.close();
