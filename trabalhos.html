@@ -24,6 +24,56 @@ gtag('config', 'AW-402124619');
     <meta name="description" content="Conheça projetos, laudos, obras acompanhadas e serviços de regularização realizados pela g Engenharia e Arquitetura.">
     <title>Trabalhos Realizados | g Engenharia e Arquitetura</title>
     <script src="script.js" defer></script>
+    <style>
+      .project-gallery .project-open-image {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        width: 100%;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: zoom-in;
+      }
+      .project-gallery .project-open-image:focus-visible {
+        outline: 3px solid #8bc8ea;
+        outline-offset: -5px;
+      }
+      #project-image-viewer {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        border: 0;
+        border-radius: 12px;
+        padding: 0;
+        max-width: 94vw;
+        max-height: 90dvh;
+        background: #fff;
+      }
+      #project-image-viewer::backdrop {
+        background: rgb(0 0 0 / 82%);
+        backdrop-filter: blur(3px);
+      }
+      #project-image-viewer img {
+        display: block;
+        max-width: 94vw;
+        max-height: 90dvh;
+        object-fit: contain;
+      }
+      #project-image-viewer button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #fff;
+        border-radius: 50%;
+        background: #142733;
+        color: #fff;
+        font: 28px/1 sans-serif;
+        cursor: pointer;
+      }
+    </style>
 </head>
 <body>
 
@@ -99,6 +149,37 @@ gtag('config', 'AW-402124619');
     <p>© 2026 <strong>g Engenharia e Arquitetura</strong> - Todos os direitos reservados.</p>
 
 </footer>
+
+  <dialog id="project-image-viewer" aria-label="Imagem ampliada do projeto">
+    <img alt="">
+    <button type="button" aria-label="Fechar imagem ampliada" autofocus>×</button>
+  </dialog>
+  <script>
+    const projectViewer = document.querySelector('#project-image-viewer');
+    const projectViewerImage = projectViewer.querySelector('img');
+    const projectViewerClose = projectViewer.querySelector('button');
+
+    document.querySelectorAll('.project-gallery .project-card').forEach((card) => {
+      const thumbnail = card.querySelector('img');
+      if (!thumbnail) return;
+
+      const openImage = document.createElement('button');
+      openImage.type = 'button';
+      openImage.className = 'project-open-image';
+      openImage.setAttribute('aria-label', 'Ampliar imagem: ' + thumbnail.alt);
+      openImage.addEventListener('click', () => {
+        projectViewerImage.alt = thumbnail.alt;
+        projectViewerImage.src = thumbnail.currentSrc || thumbnail.src;
+        projectViewer.showModal();
+      });
+      card.append(openImage);
+    });
+
+    projectViewerClose.addEventListener('click', () => projectViewer.close());
+    projectViewer.addEventListener('click', (event) => {
+      if (event.target === projectViewer) projectViewer.close();
+    });
+  </script>
 
 </body>
 </html>
