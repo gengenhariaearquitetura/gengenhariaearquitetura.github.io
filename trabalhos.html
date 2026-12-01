@@ -96,6 +96,16 @@ gtag('config', 'AW-402124619');
         color: #fff;
         font: 14px/1.4 sans-serif;
       }
+      #project-image-viewer .project-image-pdf {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        border-radius: 20px;
+        padding: 5px 12px;
+        background: #142733;
+        color: #fff;
+        font: 14px/1.4 sans-serif;
+      }
     </style>
 </head>
 <body>
@@ -135,7 +145,10 @@ gtag('config', 'AW-402124619');
       <div><span>Regularização de imóveis</span><h2>Levantamento, análise documental e condução técnica</h2></div>
     </article>
     <article class="project-card">
-      <img src="portfolio/trabalho09.png" alt="Detalhamento de projeto estrutural">
+      <img src="portfolio/estrutura-elevador.webp" alt="Prancha estrutural do elevador com elevações, vistas 3D e planta de formas" data-project-pdf="portfolio/estrutura-elevador.pdf" loading="lazy" style="object-fit:contain;background:#fff;filter:none">
+      <template class="project-additional-images">
+        <img src="portfolio/trabalho09.png" alt="Detalhamento de projeto estrutural">
+      </template>
       <div><span>Engenharia estrutural</span><h2>Projetos estruturais para execução segura</h2></div>
     </article>
     <article class="project-card">
@@ -190,6 +203,7 @@ gtag('config', 'AW-402124619');
     <button type="button" class="project-image-close" aria-label="Fechar imagem ampliada" autofocus>×</button>
     <button type="button" class="project-image-step project-image-prev" aria-label="Imagem anterior">‹</button>
     <button type="button" class="project-image-step project-image-next" aria-label="Próxima imagem">›</button>
+    <a class="project-image-pdf" target="_blank" rel="noopener" hidden>Abrir PDF</a>
     <span class="project-image-count" aria-live="polite"></span>
   </dialog>
   <script>
@@ -199,6 +213,7 @@ gtag('config', 'AW-402124619');
     const previousProjectImage = projectViewer.querySelector('.project-image-prev');
     const nextProjectImage = projectViewer.querySelector('.project-image-next');
     const projectImageCount = projectViewer.querySelector('.project-image-count');
+    const projectImagePdf = projectViewer.querySelector('.project-image-pdf');
     let activeProjectImages = [];
     let activeProjectIndex = 0;
 
@@ -207,6 +222,10 @@ gtag('config', 'AW-402124619');
       const image = activeProjectImages[activeProjectIndex];
       projectViewerImage.alt = image.alt;
       projectViewerImage.src = image.currentSrc || image.getAttribute('src');
+      const pdfPath = image.getAttribute('data-project-pdf');
+      projectImagePdf.hidden = !pdfPath;
+      if (pdfPath) projectImagePdf.href = pdfPath;
+      else projectImagePdf.removeAttribute('href');
       const hasMoreImages = activeProjectImages.length > 1;
       previousProjectImage.disabled = !hasMoreImages;
       nextProjectImage.disabled = !hasMoreImages;
