@@ -140,9 +140,9 @@ body:not(.new-home) footer p { margin:0; color:inherit; font-size:12px; }
 #historia .team-portrait { position:relative; margin:0; overflow:hidden; border-radius:20px; background:transparent; box-shadow:0 18px 42px rgba(21,50,69,.12); }
 #historia .team-portrait::after { content:""; position:absolute; z-index:1; right:0; bottom:0; left:0; height:38%; background:linear-gradient(to top,rgba(9,28,41,.82) 0%,rgba(9,28,41,.38) 42%,rgba(9,28,41,0) 100%); pointer-events:none; }
 #historia .team-portrait img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center; }
-body #historia .team-portrait figcaption { position:absolute!important; z-index:2; right:20px!important; bottom:24px!important; left:20px!important; margin:0!important; padding:0!important; color:#fff!important; background:transparent!important; border:0!important; font-family:"Manrope",system-ui,sans-serif; font-size:13px; font-weight:700; line-height:1.25; letter-spacing:.01em; text-shadow:0 2px 10px rgba(0,0,0,.9); }
+body #historia .team-portrait figcaption { position:absolute!important; z-index:2; right:22px!important; bottom:30px!important; left:22px!important; margin:0!important; padding:0!important; color:#fff!important; background:transparent!important; border:0!important; font-family:"Manrope",system-ui,sans-serif; font-size:13px; font-weight:700; line-height:1.25; letter-spacing:.01em; text-shadow:0 2px 10px rgba(0,0,0,.9); }
 #historia .team-portraits + p { margin-top:0; }
-@media(max-width:520px){#historia .team-portraits{gap:10px}#historia .team-portrait{border-radius:14px}body #historia .team-portrait figcaption{right:14px!important;bottom:18px!important;left:14px!important;font-size:11px}}
+@media(max-width:520px){#historia .team-portraits{gap:10px}#historia .team-portrait{border-radius:14px}body #historia .team-portrait figcaption{right:14px!important;bottom:22px!important;left:14px!important;font-size:11px}}
 .img03,.img04,.img05,.img06,.img08 { width:100%; max-height:430px; margin:24px 0 60px; object-fit:cover; border-radius:var(--radius); }
 .aside02 { margin:52px 0; padding:34px; border-radius:var(--radius); background:var(--paper-deep); }
 .aside02 h2 { margin-top:0!important; }
