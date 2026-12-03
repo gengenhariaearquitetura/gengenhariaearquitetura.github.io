@@ -64,7 +64,7 @@ gtag('config', 'AW-402124619');
                 </figure>
 
                 <figure class="team-portrait">
-                    <img src="fotos/jessica-perfil-profissional.webp?v=20261203-11" alt="Jéssica Rodrigues">
+                    <img id="jessica-profile-photo" src="fotos/jessica-perfil-profissional.webp?v=20261203-11" alt="Jéssica Rodrigues">
                     <figcaption>Arqª Jéssica Rodrigues</figcaption>
                 </figure>
             </div>
@@ -82,5 +82,29 @@ gtag('config', 'AW-402124619');
     <p>© 2026 <strong>g Engenharia e Arquitetura</strong> - Todos os direitos reservados.</p>
 
 </footer>
+
+<script>
+(() => {
+  const image = document.getElementById('jessica-profile-photo');
+  if (!image) return;
+  const parts = [
+    'fotos/jessica-hi/part-1.txt?v=20261203-12',
+    'fotos/jessica-hi/part-2.txt?v=20261203-12',
+    'fotos/jessica-hi/part-3.txt?v=20261203-12',
+    'fotos/jessica-hi/part-4.txt?v=20261203-12',
+    'fotos/jessica-hi/part-5.txt?v=20261203-12',
+    'fotos/jessica-hi/part-6.txt?v=20261203-12',
+    'fotos/jessica-hi/part-7.txt?v=20261203-12',
+    'fotos/jessica-hi/part-8.txt?v=20261203-12',
+    'fotos/jessica-hi/part-9.txt?v=20261203-12'
+  ];
+  Promise.all(parts.map(path => fetch(path).then(response => {
+    if (!response.ok) throw new Error('Falha ao carregar foto');
+    return response.text();
+  }))).then(chunks => {
+    image.src = 'data:image/webp;base64,' + chunks.join('').replace(/\s+/g, '');
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
