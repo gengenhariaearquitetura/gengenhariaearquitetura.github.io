@@ -646,3 +646,12 @@ body:not(.new-home) main.container.artigo .tabela-multa {
     text-align:center;
   }
 }
+
+
+/* Créditos fotográficos dos cards do blog */
+.blog .card > small {
+  display:block;
+  padding:0 22px 16px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
