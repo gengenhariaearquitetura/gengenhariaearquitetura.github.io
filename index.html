@@ -71,7 +71,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="hero-media-new">
-        <img src="assets/servicos/arquitetura.webp" alt="Projeto de arquitetura residencial com integração entre ambientes e paisagismo">
+        <img id="hero-architecture-photo" src="assets/servicos/arquitetura.webp" alt="Projeto de arquitetura residencial com integração entre ambientes e paisagismo">
         <div class="hero-media-caption">
           <span class="caption-number">VISÃO INTEGRADA</span>
           <p>Projetos, análises e documentação conduzidos com uma única visão técnica.</p>
@@ -194,5 +194,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <p class="footer-legal">© 2026 g Engenharia e Arquitetura. Todos os direitos reservados.</p>
   </footer>
+
+<script>
+(() => {
+  const image = document.getElementById('hero-architecture-photo');
+  if (!image) return;
+  const parts = [
+    'assets/servicos/hero-realista/part-1.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-2.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-3.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-4.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-5.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-6.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-7.txt?v=20261209-2',
+    'assets/servicos/hero-realista/part-8.txt?v=20261209-2'
+  ];
+  Promise.all(parts.map(path => fetch(path).then(response => {
+    if (!response.ok) throw new Error('Falha ao carregar imagem');
+    return response.text();
+  }))).then(chunks => {
+    image.src = 'data:image/webp;base64,' + chunks.join('').replace(/\s+/g, '');
+  }).catch(() => {});
+})();
+</script>
+
 </body>
 </html>
