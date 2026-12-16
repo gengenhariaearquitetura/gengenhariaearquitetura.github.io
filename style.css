@@ -653,8 +653,17 @@ body:not(.new-home) main.container.artigo .tabela-multa {
 }
 
 
+.blog .card {
+  display:flex;
+  flex-direction:column;
+}
+.blog .card h2 {
+  display:block;
+}
+
 /* Créditos fotográficos dos cards do blog */
 .blog .card > small {
+  margin-top:auto;
   display:block;
   padding:0 22px 16px;
   line-height:1.5;
